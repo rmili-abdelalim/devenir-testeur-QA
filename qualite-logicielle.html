@@ -852,10 +852,11 @@
       <div class="table-scroll"><table>
         <tr><th>E-mail valide ?</th><th>Mot de passe correct ?</th><th>Compte verrouillé ?</th><th>Résultat</th></tr>
         <tr><td class="mono">Oui</td><td class="mono">Oui</td><td class="mono">Non</td><td><span class="tag pass">Connexion réussie</span></td></tr>
-        <tr><td class="mono">Oui</td><td class="mono">Non</td><td class="mono">Non</td><td><span class="tag fail">"Mot de passe incorrect"</span></td></tr>
+        <tr><td class="mono">Oui</td><td class="mono">Non</td><td class="mono">Non</td><td><span class="tag fail">"Identifiants incorrects"</span></td></tr>
         <tr><td class="mono">Oui</td><td class="mono">—</td><td class="mono">Oui</td><td><span class="tag fail">"Compte verrouillé, réessayez dans 15 min"</span></td></tr>
-        <tr><td class="mono">Non</td><td class="mono">—</td><td class="mono">—</td><td><span class="tag fail">"Aucun compte associé à cet e-mail"</span></td></tr>
+        <tr><td class="mono">Non</td><td class="mono">—</td><td class="mono">—</td><td><span class="tag fail">"Identifiants incorrects"</span></td></tr>
       </table></div>
+      <p>E-mail inconnu ou mauvais mot de passe : le message est volontairement le même. Sinon, un attaquant pourrait deviner quels e-mails ont un compte.</p>
       <p>Chaque ligne de cette table devient un cas de test. C'est aussi le meilleur outil pour repérer les combinaisons que personne n'avait pensé à spécifier (ici : que dit-on si le mot de passe est faux <em>et</em> que le compte est déjà verrouillé ? La table force la question.)</p>
 
       <h3>4. Test de transition d'état</h3>
@@ -930,7 +931,7 @@
         <li><strong>Sévérité</strong> — l'impact technique du bug (mineur, majeur, critique, bloquant). Objectif, indépendant du contexte business.</li>
         <li><strong>Priorité</strong> — l'urgence de le corriger, décidée par l'équipe produit (peut dépendre d'une date de lancement, d'un client important, etc.).</li>
       </ul>
-      <p>Exemple : une faute d'orthographe sur la page d'accueil est <em>sévérité mineure</em> mais peut être <em>priorité haute</em> se déroule un lancement presse le lendemain. À l'inverse, un bug qui plante une fonctionnalité rarement utilisée peut être <em>sévérité critique</em> mais <em>priorité basse</em> si le correctif est complexe et l'usage marginal.</p>
+      <p>Exemple : une faute d'orthographe sur la page d'accueil est <em>sévérité mineure</em> mais peut être <em>priorité haute</em> si un lancement presse a lieu le lendemain. À l'inverse, un bug qui plante une fonctionnalité rarement utilisée peut être <em>sévérité critique</em> mais <em>priorité basse</em> si le correctif est complexe et l'usage marginal.</p>
 
       <h3>Gabarit de rapport de bug</h3>
       <div class="table-scroll"><table>
@@ -1023,7 +1024,7 @@
       <p>L'analyse statique, c'est un outil qui lit le code sans l'exécuter : un <strong>linter</strong> (ESLint, Ruff, Pylint), un vérificateur de types (TypeScript, mypy), ou une plateforme comme SonarQube qui repère code mort, duplications et failles connues. Pour un testeur, deux usages concrets : faire tourner un linter sur <em>ton propre code de test</em> (un test illisible est un test que personne ne maintiendra), et lire le rapport SonarQube de l'équipe pour repérer les zones de code complexes et peu couvertes — là où il faut concentrer tes tests dynamiques.</p>
 
       <h3>Gérer les tests : les activités du processus</h3>
-      <p>Le module 7 t'a montré le plan de test. Voici le processus complet dans lequel il s'insère — c'est aussi le cœur du chapitre 5 de l'ISTQB (module 17) :</p>
+      <p>Le module 7 t'a montré le plan de test. Voici le processus complet dans lequel il s'insère — l'ISTQB le décrit dans la section 1.4 de son syllabus 4.0, et le chapitre 5 traite de la gestion des tests (module 17) :</p>
       <div class="table-scroll"><table>
         <tr><th>Activité</th><th>Question à laquelle elle répond</th><th>Livrable typique</th></tr>
         <tr><td>Planification</td><td>Qu'est-ce qu'on teste, comment, avec qui, jusqu'à quand ?</td><td>Plan de test</td></tr>
